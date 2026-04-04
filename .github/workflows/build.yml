@@ -51,13 +51,13 @@ jobs:
       - name: Run Asset Packer
         uses: KrashV/starbound-asset-packer-action@v1
         with:
-          output: IrdenStorageInterface.pak
+          output: Starbound-WEdit.pak
 
       - name: 'Create GitHub Release'
         uses: softprops/action-gh-release@v1
         with:
-          body_path: CHANGELOG.txt
-          files: IrdenStorageInterface.pak
+          body_path: CHANGELOG.md
+          files: Starbound-WEdit.pak
           tag_name: v${{ steps.extract_version.outputs.version }}
           name: Release V${{ steps.extract_version.outputs.version }}
 
