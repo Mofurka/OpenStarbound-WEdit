@@ -449,6 +449,20 @@ function wedit.dye(pos, layer, colorIndex)
   world.setMaterialColor(pos, layer, colorIndex or 0)
 end
 
+function wedit.dyeByMaterial(pos, layer, colorIndex)
+    local material = world.material(pos, layer)
+    if not material then return end
+    local size = 250
+    local bottomLeft = {pos[1] - size, pos[2] - size}
+    local topRight = {pos[1] + size, pos[2] + size}
+
+    wedit.forEach(bottomLeft, topRight, function(blockPos)
+        if world.material(blockPos, layer) == material then
+            wedit.dye(blockPos, layer, colorIndex)
+        end
+    end)
+end
+
 --- Copies a selection.
 -- @param bottomLeft Bottom left corner of the selection to copy.
 -- @param topRight Top right corner of the selection to copy.

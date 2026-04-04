@@ -90,7 +90,7 @@ end
 -- @param layer Layer to select block from.
 -- @return Material name or false (air).
 function controller.updateColor(layer)
-  local tile = world.material(player.aimPosition(), layer)
+  local tile = world.material(controller.mousePos, layer)
   if tile then
     controller.selectedBlock = tile
   else
@@ -233,6 +233,8 @@ function controller.init()
   wedit.colors = controller.colors
   -- Shows usage text below the character. 0 = nothing, 1 = variables , 2 = usage & variables.
   controller.showInfo = true
+
+  controller.mousePos = {0,0}
   status.setStatusProperty("wedit.showingInfo", true)
 
   -- Load config once while still initializing.
@@ -271,6 +273,7 @@ function controller.update(dt)
   controller.primaryFire = input.mouse("MouseLeft")
   controller.altFire = input.mouse("MouseRight")
   controller.shiftHeld = input.key("LShift")
+  controller.mousePos = camera.screenToWorld(input.mousePosition())
 
   if input.bindDown("opensb", "materialCollisionCycle") then
     controller.materialCollision = controller.materialCollision + 1

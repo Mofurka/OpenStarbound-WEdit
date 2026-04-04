@@ -31,6 +31,11 @@ function DebugRenderer:drawRectangle(p1, p2, color)
   self:drawLine({x1, y1}, {x1, y2}, color) -- left edge
   self:drawLine({x2, y1}, {x2, y2}, color) -- right edge
   self:drawLine({x1, y1}, {x2, y1}, color) -- bottom edge
+  sb.setLogMap("DebugRenderer: ", "%s", sb.printJson({
+    p1 = p1,
+    p2 = p2,
+    color = color
+  })  )
 end
 
 --- Draws a rectangle around a block.
