@@ -241,7 +241,7 @@ function wedit.actions.WE_Pencil()
     if controller.selectedBlock ~= nil and layer then
         callback = function(pos)
             debugCallback(pos)
-            wedit.pencil(pos, layer, block, nil, true)
+            wedit.pencil(pos, layer, block, nil)
         end
     else
         callback = debugCallback
