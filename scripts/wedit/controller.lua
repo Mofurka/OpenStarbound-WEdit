@@ -19,7 +19,7 @@ wedit.actions = {}
 local controller = wedit.controller
 
 
-
+require "/scripts/wedit/keybindsV2.lua"
 -- Load dependencies
 require "/scripts/messageutil.lua"
 -- Load core library

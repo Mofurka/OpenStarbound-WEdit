@@ -724,7 +724,7 @@ function wedit.actions.WE_Ruler()
 
         -- Start selecting second point
         wedit.ruler.selecting = true
-        wedit.ruler.bindA = Bind.create("primaryFire", function()
+        wedit.ruler.bindA = Bind.create("MouseLeft", function()
             -- Dragging selection; update second point.
             line[2] = controller.mousePos
 
@@ -734,7 +734,7 @@ function wedit.actions.WE_Ruler()
             line[1][2] = math.floor(line[1][2])
             line[2][2] = math.floor(line[2][2])
         end, true)
-        wedit.ruler.bindB = Bind.create("primaryFire=false", function()
+        wedit.ruler.bindB = Bind.create("MouseLeft=false", function()
             wedit.ruler.bindA:unbind()
             wedit.ruler.bindA = nil
             wedit.ruler.bindB:unbind()

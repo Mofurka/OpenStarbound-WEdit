@@ -1,2 +1,5 @@
+## Added
+ - implementation of the keybindsV2 for oSB
+
 ## Fixed
- - remove force block replacement from the pencil
+ - Fixed the WE_Ruler is not worked. 
