@@ -1,0 +1,8 @@
+[
+  { "op": "add", "path": "/scripts/-", "value": "/interface/wedit/settings.lua" },
+  { "op": "add", "path": "/scriptWidgetCallbacks/-", "value": "weditChange" },
+  { "op": "add", "path": "/scriptWidgetCallbacks/-", "value": "weditFinishNumber" },
+  { "op": "add", "path": "/scriptWidgetCallbacks/-", "value": "weditSpin.up" },
+  { "op": "add", "path": "/scriptWidgetCallbacks/-", "value": "weditSpin.down" },
+  { "op": "add", "path": "/scriptWidgetCallbacks/-", "value": "weditReset" }
+]

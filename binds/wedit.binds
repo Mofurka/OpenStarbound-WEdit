@@ -1,0 +1,45 @@
+{
+  "wedit": {
+    "name": "WEdit",
+    "groups": {
+      "brush": { "name": "Brush Size" },
+      "dye": { "name": "Dye by Material" }
+    },
+    "binds": {
+      "increaseRadius": {
+        "name": "Increase Radius",
+        "group": "brush",
+        "default": [{ "type": "key", "value": "]" }]
+      },
+      "decreaseRadius": {
+        "name": "Decrease Radius",
+        "group": "brush",
+        "default": [{ "type": "key", "value": "[" }]
+      },
+      "dyeMaterialForeground": {
+        "name": "Dye Foreground",
+        "group": "dye",
+        "default": [{ "type": "mouse", "value": "MouseFifth" }]
+      },
+      "dyeMaterialBackground": {
+        "name": "Dye Background",
+        "group": "dye",
+        "default": [{ "type": "mouse", "value": "MouseFourth" }]
+      }
+    },
+    "settings": [
+      { "type": "header", "name": "General" },
+      { "key": "enable", "name": "Enable WEdit", "type": "checkbox", "default": false },
+      { "key": "delay", "name": "Iteration Delay (frames)", "type": "number", "default": 15, "min": 1, "regex": "[0-9]{0,5}" },
+      { "key": "doubleIterations", "name": "Double Iterations", "type": "checkbox", "default": false },
+      { "key": "lineSpacing", "name": "Debug Line Spacing", "type": "number", "default": 1, "min": 0, "regex": "[0-9]{0,4}([.,][0-9]{0,4})?" },
+      { "type": "header", "name": "Brushes" },
+      { "key": "brushShape", "name": "Brush Shape", "type": "choice", "default": "square", "options": ["square", "circle"] },
+      { "key": "pencilSize", "name": "Pencil Size / Radius", "type": "number", "default": 1, "min": 1, "max": 99, "step": 1, "regex": "[0-9]{0,2}" },
+      { "key": "blockSize", "name": "Block Size / Radius", "type": "number", "default": 1, "min": 1, "max": 99, "step": 1, "regex": "[0-9]{0,2}" },
+      { "key": "matmodSize", "name": "MatMod Size / Radius", "type": "number", "default": 1, "min": 1, "max": 99, "step": 1, "regex": "[0-9]{0,2}" },
+      { "type": "header", "name": "Schematics" },
+      { "key": "clearSchematics", "name": "Clear All Schematics", "type": "action", "default": false }
+    ]
+  }
+}

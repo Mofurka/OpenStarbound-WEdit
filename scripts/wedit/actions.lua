@@ -10,6 +10,31 @@ require "/interface/wedit/randomPicker/randomPickerUtil.lua"
 wedit.actions = wedit.actions or {}
 local controller = wedit.controller
 
+local function updateBrushSize(key)
+    local size = wedit.getUserConfigData(key)
+    local steps = (input.bindDown("wedit", "increaseRadius") or 0)
+                - (input.bindDown("wedit", "decreaseRadius") or 0)
+    if steps == 0 then return size end
+
+    for _, setting in ipairs(wedit.settings) do
+        if setting.key == key then
+            local nextSize = math.max(setting.min, math.min(setting.max, size + steps * setting.step))
+            if nextSize ~= size then controller.setUserConfig(key, nextSize) end
+            return nextSize
+        end
+    end
+    return size
+end
+
+local function applyBrush(size, callback)
+    local shape = wedit.getUserConfigData("brushShape")
+    if shape == "square" then
+        wedit.rectangle(controller.mousePos, size, nil, callback)
+    elseif shape == "circle" then
+        wedit.circle(controller.mousePos, size, callback)
+    end
+end
+
 --- Function that appears to lack functionality, yet mysteriously accomplishes just about everything.
 -- @see controller.update
 function wedit.actions.WE_AllInOne()
@@ -209,6 +234,7 @@ end
 --- Function to draw the selected block under the cursor. Existing blocks will be replaced.
 -- Uses the configured brush type and pencil brush size.
 function wedit.actions.WE_Pencil()
+    local size = updateBrushSize("pencilSize")
     controller.info("^shadow;^orange;WEdit: Pencil")
     controller.info("^shadow;^yellow;Primary Fire: Draw on foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Draw on background.", { 0, -2 })
@@ -247,11 +273,7 @@ function wedit.actions.WE_Pencil()
         callback = debugCallback
     end
 
-    if wedit.getUserConfigData("brushShape") == "square" then
-        wedit.rectangle(controller.mousePos, wedit.getUserConfigData("pencilSize"), nil, callback)
-    elseif wedit.getUserConfigData("brushShape") == "circle" then
-        wedit.circle(controller.mousePos, wedit.getUserConfigData("pencilSize"), callback)
-    end
+    applyBrush(size, callback)
 end
 
 --- Function to spawn a tool similar to the Pencil, dedicated to a single selected block.
@@ -319,6 +341,7 @@ end
 -- Uses the configured brush type and block brush size.
 -- Existing blocks will be replaced.
 function wedit.actions.WE_Block()
+    local size = updateBrushSize("blockSize")
     controller.info("^shadow;^orange;WEdit: Material Placer")
     controller.info("^shadow;^yellow;Primary Fire: Place in foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Place in background.", { 0, -2 })
@@ -347,11 +370,7 @@ function wedit.actions.WE_Block()
         callback = debugCallback
     end
 
-    if wedit.getUserConfigData("brushShape") == "square" then
-        wedit.rectangle(controller.mousePos, wedit.getUserConfigData("blockSize"), nil, callback)
-    elseif wedit.getUserConfigData("brushShape") == "circle" then
-        wedit.circle(controller.mousePos, wedit.getUserConfigData("blockSize"), callback)
-    end
+    applyBrush(size, callback)
 end
 
 --- Function to copy and paste a selection elsewhere.
@@ -556,6 +575,7 @@ end
 
 --- Function to add modifications to terrain (matmods).
 function wedit.actions.WE_Modifier()
+    local size = updateBrushSize("matmodSize")
     controller.info("^shadow;^orange;WEdit: Modifier")
     controller.info("^shadow;^yellow;Primary Fire: Modify foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Modify background.", { 0, -2 })
@@ -584,16 +604,13 @@ function wedit.actions.WE_Modifier()
             callback = debugCallback
         end
 
-        if wedit.getUserConfigData("brushShape") == "square" then
-            wedit.rectangle(controller.mousePos, wedit.getUserConfigData("matmodSize"), nil, callback)
-        elseif wedit.getUserConfigData("brushShape") == "circle" then
-            wedit.circle(controller.mousePos, wedit.getUserConfigData("matmodSize"), callback)
-        end
+        applyBrush(size, callback)
     end
 end
 
 --- Function to remove modifications from terrain (matmods).
 function wedit.actions.WE_ModRemover()
+    local size = updateBrushSize("matmodSize")
     controller.info("^shadow;^orange;WEdit: MatMod Remover")
     controller.info("^shadow;^yellow;Primary Fire: Remove from foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Remove from background.", { 0, -2 })
@@ -616,11 +633,7 @@ function wedit.actions.WE_ModRemover()
     wedit.debugRenderer:drawBlock(controller.mousePos)
 
     if not controller.fireLocked then
-        if wedit.getUserConfigData("brushShape") == "square" then
-            wedit.rectangle(controller.mousePos, wedit.getUserConfigData("matmodSize"), nil, callback)
-        elseif wedit.getUserConfigData("brushShape") == "circle" then
-            wedit.circle(controller.mousePos, wedit.getUserConfigData("matmodSize"), callback)
-        end
+        applyBrush(size, callback)
     end
 end
 
@@ -667,6 +680,7 @@ end
 --- Function to add the material modification of the item under the cursor like the Modifier tool.
 -- Uses the configured brush type and matmod brush size.
 function wedit.actions.WE_Mod()
+    local size = updateBrushSize("matmodSize")
     controller.info("^shadow;^orange;WEdit: Modifier")
     controller.info("^shadow;^yellow;Primary Fire: Modify foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Modify background.", { 0, -2 })
@@ -695,11 +709,7 @@ function wedit.actions.WE_Mod()
         callback = debugCallback
     end
 
-    if wedit.getUserConfigData("brushShape") == "square" then
-        wedit.rectangle(controller.mousePos, wedit.getUserConfigData("matmodSize"), nil, callback)
-    elseif wedit.getUserConfigData("brushShape") == "circle" then
-        wedit.circle(controller.mousePos, wedit.getUserConfigData("matmodSize"), callback)
-    end
+    applyBrush(size, callback)
 end
 
 wedit.ruler = {}
@@ -834,6 +844,7 @@ end
 
 --- Function used to dye materials.
 function wedit.actions.WE_Dye()
+    local size = updateBrushSize("pencilSize")
     controller.info("^shadow;^orange;WEdit: Dye Tool")
     controller.info("^shadow;^yellow;Primary Fire: Dye foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Dye background.", { 0, -2 })
@@ -844,10 +855,10 @@ function wedit.actions.WE_Dye()
 
     local colorIndex = dyePickerUtil.getColorIndex(dyePickerUtil.getSerializedColor()) or 0
 
-    if input.mouseDown("MouseFifth") then
+    if input.bindDown("wedit", "dyeMaterialForeground") then
         wedit.dyeByMaterial(controller.mousePos, "foreground", colorIndex)
     end
-    if input.mouseDown("MouseFourth") then
+    if input.bindDown("wedit", "dyeMaterialBackground") then
         wedit.dyeByMaterial(controller.mousePos, "background", colorIndex)
     end
 
@@ -865,15 +876,12 @@ function wedit.actions.WE_Dye()
             end
         end
 
-        if wedit.getUserConfigData("brushShape") == "square" then
-            wedit.rectangle(controller.mousePos, wedit.getUserConfigData("pencilSize"), nil, callback)
-        elseif wedit.getUserConfigData("brushShape") == "circle" then
-            wedit.circle(controller.mousePos, wedit.getUserConfigData("pencilSize"), callback)
-        end
+        applyBrush(size, callback)
     end
 end
 
 function wedit.actions.WE_Hue()
+    local size = updateBrushSize("pencilSize")
     controller.info("^shadow;^orange;WEdit: Hue")
     controller.info("^shadow;^yellow;Primary Fire: Dye foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Dye background.", { 0, -2 })
@@ -909,11 +917,7 @@ function wedit.actions.WE_Hue()
             end
         end
 
-        if wedit.getUserConfigData("brushShape") == "square" then
-            wedit.rectangle(controller.mousePos, wedit.getUserConfigData("pencilSize"), nil, callback)
-        elseif wedit.getUserConfigData("brushShape") == "circle" then
-            wedit.circle(controller.mousePos, wedit.getUserConfigData("pencilSize"), callback)
-        end
+        applyBrush(size, callback)
     end
 end
 
@@ -950,6 +954,7 @@ function wedit.actions.WE_RandomFill()
 end
 
 function wedit.actions.WE_RandomPencil()
+    local size = updateBrushSize("pencilSize")
     controller.info("^shadow;^orange;WEdit: Random pencil")
     controller.info("^shadow;^yellow;Primary Fire: Draw on foreground.", { 0, -1 })
     controller.info("^shadow;^yellow;Alt Fire: Draw on background.", { 0, -2 })
@@ -989,11 +994,7 @@ function wedit.actions.WE_RandomPencil()
             end
         end
 
-        if wedit.getUserConfigData("brushShape") == "square" then
-            wedit.rectangle(controller.mousePos, wedit.getUserConfigData("pencilSize"), nil, callback)
-        elseif wedit.getUserConfigData("brushShape") == "circle" then
-            wedit.circle(controller.mousePos, wedit.getUserConfigData("pencilSize"), callback)
-        end
+        applyBrush(size, callback)
     end
 end
 

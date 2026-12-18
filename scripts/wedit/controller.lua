@@ -35,6 +35,7 @@ function controller.setUserConfig(key, value)
   local cfg = status.statusProperty("wedit") or {}
   cfg[key] = value
   status.setStatusProperty("wedit", cfg)
+  controller.updateUserConfig()
 end
 
 --- Gets a value under the "wedit" status property.
@@ -149,27 +150,36 @@ end
 -- Clears schematics if requested.
 -- @see wedit.user
 function controller.updateUserConfig()
-    -- Load config data
   local cfg = controller.getUserConfig()
-
-  for k in pairs(wedit.user) do
-    wedit.user[k] = nil
-  end
-  for k,v in pairs(cfg) do
-    wedit.user[k] = v
-  end
-
-  if cfg.enable then
-    script.setUpdateDelta(1)
-  else
-    script.setUpdateDelta(0)
-  end
-
-  if wedit.getUserConfigData("clearSchematics") then
+  if cfg.clearSchematics then
     storage.weditSchematics = {}
-    controller.setUserConfig("clearSchematics", false)
-    wedit.user.clearSchematics = false
+    cfg.clearSchematics = false
+    status.setStatusProperty("wedit", cfg)
   end
+  wedit.user = cfg
+
+  local values = {}
+  for _, setting in ipairs(wedit.settings) do
+    if setting.key then values[setting.key] = wedit.getUserConfigData(setting.key) end
+  end
+  root.setConfiguration("weditSession", { id = sessionId, values = values })
+  script.setUpdateDelta(values.enable and 1 or 6)
+end
+
+local function applyMenuChanges()
+  local pending = root.getConfiguration("weditPending")
+  if not pending or pending.id ~= sessionId then return end
+
+  root.setConfiguration("weditPending", nil)
+  local cfg = controller.getUserConfig()
+  for _, setting in ipairs(wedit.settings) do
+    local key = setting.key
+    if key and pending.values[key] ~= nil then
+      cfg[key] = pending.values[key]
+    end
+  end
+  status.setStatusProperty("wedit", cfg)
+  controller.updateUserConfig()
 end
 
 --- Returns a corrected asset path to the given image.
@@ -238,6 +248,8 @@ function controller.init()
   status.setStatusProperty("wedit.showingInfo", true)
 
   -- Load config once while still initializing.
+  sessionId = sb.makeUuid()
+  root.setConfiguration("weditPending", nil)
   controller.updateUserConfig()
 
   -- #region Message Handlers
@@ -267,6 +279,8 @@ function init()
 end
 --- Update function, called in the main update callback.
 function controller.update(dt)
+  applyMenuChanges()
+  if not wedit.getUserConfigData("enable") then return end
   wedit.update()
 
   -- Check if LMB / RMB are held down this game tick.
@@ -319,6 +333,10 @@ end
 
 --- Uninit function, called in the main uninit callback.
 function controller.uninit()
+  applyMenuChanges()
+  if root.getConfigurationPath("weditSession.id") == sessionId then
+    root.setConfiguration("weditSession", nil)
+  end
 
   -- Mark interfaces for closing.
   if status.statusProperty("wedit.compact.open", false) then

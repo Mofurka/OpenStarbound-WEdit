@@ -18,14 +18,18 @@ WEdit is a mod that allows you to edit the world around you on a larger scale th
 * Edit terrain in-game on a large scale.
 * Copy and paste structures, even between planets.
 * Many [tools](https://github.com/Silverfeelin/Starbound-WEdit/wiki/Features) accessible from a [compact interface](https://github.com/Silverfeelin/Starbound-WEdit/wiki/Compact-Interface).
-* Configure settings in a Quickbar interface.
+* Configure WEdit under **Settings -> Mod Binds -> WEdit** in OpenStarbound.
 
 A full list of features with their usage can be found on the [Wiki](https://github.com/Silverfeelin/Starbound-WEdit/wiki).
 
 ## Wiki
 Clarifications:
 - This is not the tech mod anymore, its work through generic script context, that allow mod to work without tech equipping.
-- To enable the mod, you need to install it and open the WEdit interface in quickbar, then check the "Enable WEdit" checkbox.
+- Load a character, open **Settings -> Mod Binds -> WEdit**, and check **Enable WEdit**. Settings are saved per character. Existing settings carry over automatically.
+- Click **Brush Shape** to switch between square and circle. Use the arrows or type a value from 1 to 99 for the pencil, block or MatMod brush. Each size controls the side length of a square or the radius of a circle. Use the reset icon to restore a setting's default.
+- Press `[` to shrink the active brush or `]` to enlarge it, including when using All in One. Rebind these keys under **Brush Size**. Pencil, Random Pencil, Dye and Hue share the pencil size. The material placer uses the block size, and MatMod tools share the MatMod size.
+- Under **Dye by Material**, rebind the Dye Tool's shortcuts for matching materials. The defaults are **MouseFifth** for the foreground and **MouseFourth** for the background.
+- **Clear All Schematics** requires a second click to confirm. It clears the current character's saved schematics when gameplay resumes.
 - The mod is not compatible with the original WEdit tech, so you need to remove it from your game first.
 - The mod is not compatible with the original starbound client.
 - Added a material collision cycling feature from OpenStarbound. It uses the same key as the OpenStarbound. Open menu, then press the "Settings" -> "Mod Binds" -> "OpenStarbound" -> "Building" -> "Cycle Material Collision". WORKS ONLY IF YOU HAVE THE OPENSB BOTH CLIENT AND SERVER INSTALLED. [WEdit Material Cycling Demonstration](https://youtu.be/k671rlXsyts)

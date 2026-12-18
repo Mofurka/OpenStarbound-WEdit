@@ -2,12 +2,12 @@
   "author" : "Silverfeelin || Edited by D.",
   "description" : "Allows you to edit the world around you on a larger scale.\n\nFor usage instructions, see: ^#61b3de;https://github.com/Silverfeelin/Starbound-WEdit^reset;",
   "friendlyName" : "WEdit - World Edit Tech",
-  "includes" : ["StardustLib", "QuickbarMini"],
+  "includes" : ["opensb_base"],
   "name" : "WEdit",
   "priority" : 999,
   "requires" : [],
   "tags" : "Crafting and Building|Cheats and God Items|User Interface|In-Game Tools",
-  "version" : "2.2.0",
+  "version" : "2.3.0",
     "scripts" : {
       "postLoad" : ["/interface/wedit/materialPicker/materialsAndPlatformPostload.lua", "/interface/wedit/matmodPicker/matmodsPostload.lua"]
     }

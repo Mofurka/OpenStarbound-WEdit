@@ -1,5 +1,2 @@
-## Added
- - implementation of the keybindsV2 for oSB
-
-## Fixed
- - Fixed the WE_Ruler is not worked. 
+## Cnaged:
+ - Now instead of using quickbar interfaces we're using the mod binding interface.

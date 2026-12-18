@@ -29,6 +29,10 @@ function wedit.init()
   cfg = root.assetJson("/scripts/wedit/wedit.config")
 
   wedit.default = wedit.getConfigData("defaultConfig")
+  wedit.settings = root.assetJson("/binds/wedit.binds").wedit.settings
+  for _, setting in ipairs(wedit.settings) do
+    if setting.key then wedit.default[setting.key] = setting.default end
+  end
   wedit.user = wedit.user or {}
 
   ---  Mods that require breaking the tile to remove them.

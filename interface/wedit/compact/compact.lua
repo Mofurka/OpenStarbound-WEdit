@@ -9,7 +9,7 @@ function init()
     forceClosed = true
     pane.dismiss()
   end
-
+  chat.command("/debug")
   updateToggleInfoButton("toggleInfo", status.statusProperty("wedit.showingInfo"))
 
   status.setStatusProperty("wedit.compact.action", widget.getData("data") or "WE_Select")
@@ -27,6 +27,7 @@ function uninit()
   if not forceClosed then
     status.setStatusProperty("wedit.compact.open", nil)
   end
+  chat.command("/debug")
 end
 
 function actionSelected(_, action)
